@@ -1,33 +1,52 @@
 <head>
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ site.description }}">
-  <meta name="author" content="{{ site.author }}">
-  
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var stored = localStorage.getItem('color-scheme');
+        if (!stored) {
+          var legacy = localStorage.getItem('bsTheme');
+          if (legacy === 'light' || legacy === 'dark') {
+            stored = legacy;
+            localStorage.setItem('color-scheme', legacy);
+            localStorage.removeItem('bsTheme');
+          }
+        }
+        if (stored === 'light' || stored === 'dark') {
+          meta.content = stored;
+        }
+      } catch (e) {}
+
+      try {
+        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        var navType = navEntries && navEntries[0] ? navEntries[0].type : '';
+        if (!sessionStorage.getItem('kz-visited') || navType === 'reload') {
+          document.documentElement.classList.add('first-load');
+          sessionStorage.setItem('kz-visited', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>{% if page.title and page.title != "Home" %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="author" content="{{ site.author | default: site.title }}">
+
   <link rel="me" href="https://www.threads.net/@keivanz">
 
-  <title>{{ site.title }}</title>
+  <!-- Preload self-hosted Geist fonts -->
+  <link rel="preload" href="{{ '/assets/fonts/Geist-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/GeistSerif-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="{{ "/assets/css/main.css" | prepend: site.baseurl }}">
-  <!--  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">-->
-  
-  <!-- Font Awesome v6.4.0 CSS -->
-  <script src="https://kit.fontawesome.com/45134d6be5.js" crossorigin="anonymous"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <!--  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"> -->
-
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
-
-  <link rel="preconnect" href="https://rsms.me/">
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">  
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/img/favicons/favicon-32x32.png" | prepend: site.baseurl }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/img/favicons/favicon-16x16.png" | prepend: site.baseurl }}">
-  <link rel="manifest" href="{{ "/assets/img/favicons/site.webmanifest" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicons/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/favicons/favicon-16x16.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}">
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -35,19 +54,14 @@
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-TQ62KBTM');</script>
-    <!-- End Google Tag Manager -->
+  <!-- End Google Tag Manager -->
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLFTJ5SRG0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VLFTJ5SRG0');
+  </script>
 </head>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VLFTJ5SRG0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-VLFTJ5SRG0');
-</script>
-
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQ62KBTM"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->

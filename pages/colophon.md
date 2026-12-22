@@ -4,24 +4,20 @@ title: Building this site
 permalink: /colophon/
 ---
 
-Sharing how I pulled together this site in case you're on a similiar journey:
+Sharing how I pulled together this site in case you're on a similar journey:
 
-### Infrastructure
-* This site was built on [Jekyll](https://jekyllrb.com/) and hosted on [GitHub Pages](https://pages.github.com/). [Read more](https://blog.cloudflare.com/secure-and-fast-github-pages-with-cloudflare/) on how to connect the two.
-* [Bootstrap](https://getbootstrap.com/) as the CSS framework.
+## Infrastructure
+* This site was built on [Jekyll](https://jekyllrb.com/) and hosted on [GitHub Pages](https://pages.github.com/). See [Cloudflare's guide on securing GitHub Pages](https://blog.cloudflare.com/secure-and-fast-github-pages-with-cloudflare/) for how to connect the two.
+* [Tailwind CSS](https://tailwindcss.com/) for styling.
 
-
-### Components
-* [Dark mode color switcher](https://github.com/404GamerNotFound/bootstrap-5.3-dark-mode-light-mode-switch)
-* [Icons via Font Awesome](https://fontawesome.com/icons)
+## Components
+* Light and dark color scheme toggle using native CSS `color-scheme` and `light-dark()`
+* Lightweight inline SVG icons
 * Fonts
-   * [Inter](https://rsms.me/inter/)
-   * [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4)
-* Quote randomizer was built through Gemini
+  * [Geist Sans & Geist Serif](https://vercel.com/font)
+* Quote randomizer built with Gemini
 * [Colors: Flexoki system](https://stephango.com/flexoki)
 
-
-### Inspiration
+## Inspiration
 * [stephango.com](https://stephango.com)
 * [Lee Robinson](https://leerob.com/)
-

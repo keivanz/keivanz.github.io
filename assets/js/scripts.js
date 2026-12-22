@@ -1,29 +1,102 @@
-/*!
- * Color mode toggler from https://github.com/404GamerNotFound/bootstrap-5.3-dark-mode-light-mode-switch
- * Licensed under the MIT License.
+/*
+ * Accessible two-state color-scheme toggle (System default + explicit override)
+ * and responsive accessible table enhancement.
  */
 
-document.addEventListener('DOMContentLoaded', (event) => {
-    const htmlElement = document.documentElement;
-    const switchElement = document.getElementById('darkModeSwitch');
+(function () {
+  const STORAGE_KEY = 'color-scheme';
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const switchBtn = document.getElementById('darkModeSwitch');
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // Set the default theme to dark if no setting is found in local storage
-    const currentTheme = localStorage.getItem('bsTheme') || 'dark';
-    htmlElement.setAttribute('data-bs-theme', currentTheme);
-    switchElement.checked = currentTheme === 'dark';
+  function getStoredScheme() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
 
-    switchElement.addEventListener('change', function() {
-        if (this.checked) {
-            htmlElement.setAttribute('data-bs-theme', 'dark');
-            localStorage.setItem('bsTheme', 'dark');
-        } else {
-            htmlElement.setAttribute('data-bs-theme', 'light');
-            localStorage.setItem('bsTheme', 'light');
-        }
+  function getSystemScheme() {
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function getRenderedScheme() {
+    return getStoredScheme() || getSystemScheme();
+  }
+
+  function applyScheme(storedValue) {
+    if (meta) {
+      meta.content = storedValue || 'light dark';
+    }
+    if (switchBtn) {
+      const isDark = (storedValue || getSystemScheme()) === 'dark';
+      switchBtn.setAttribute('aria-checked', String(isDark));
+    }
+  }
+
+  function toggleScheme() {
+    const currentRendered = getRenderedScheme();
+    const target = currentRendered === 'dark' ? 'light' : 'dark';
+    const system = getSystemScheme();
+
+    try {
+      if (target === system) {
+        localStorage.removeItem(STORAGE_KEY);
+        applyScheme(null);
+      } else {
+        localStorage.setItem(STORAGE_KEY, target);
+        applyScheme(target);
+      }
+    } catch (e) {
+      applyScheme(target);
+    }
+  }
+
+  applyScheme(getStoredScheme());
+
+  if (switchBtn) {
+    switchBtn.addEventListener('click', toggleScheme);
+  }
+
+  darkQuery.addEventListener('change', function () {
+    applyScheme(getStoredScheme());
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === STORAGE_KEY) {
+      applyScheme(getStoredScheme());
+    }
+  });
+
+  // Enhance Markdown tables with responsive scroll containers and explicit column header scopes
+  document.querySelectorAll('.prose-content table').forEach(function (table) {
+    table.querySelectorAll('thead th').forEach(function (th) {
+      if (!th.hasAttribute('scope')) {
+        th.setAttribute('scope', 'col');
+      }
     });
-});
 
-/*!
- * Random quote generator
- * Thank you Gemini for helping me write this
- */
+    if (!table.parentElement.classList.contains('table-wrap')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrap';
+      wrapper.setAttribute('tabindex', '0');
+      wrapper.setAttribute('role', 'region');
+      const heading = table.previousElementSibling;
+      if (heading && /^H[1-6]$/.test(heading.tagName) && heading.textContent.trim()) {
+        wrapper.setAttribute('aria-label', heading.textContent.trim() + ' table');
+      } else {
+        wrapper.setAttribute('aria-label', 'Scrollable data table');
+      }
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    }
+  });
+  // Clear first-load animation class after initial entrance completes so view transitions snapshot cleanly
+  if (document.documentElement.classList.contains('first-load')) {
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('first-load');
+    }, 800);
+  }
+})();

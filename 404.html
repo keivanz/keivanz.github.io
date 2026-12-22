@@ -4,6 +4,13 @@ title: 404
 permalink: /404.html
 ---
 
-<h1 class="display-4 my-5 pt-5">Page not found</h1>
-
-<a href="{{site.url}}" type="button" class="btn btn-outline-primary btn-lg rounded-5 focus-ring px-4 gap-3">Head home</a>
+<div class="py-12">
+  <h2 class="!mt-0 font-sans text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.025em] text-ink sm:text-[2.125rem]">Page not found</h2>
+  <p class="mt-3 font-serif text-[1.09375rem] text-ink-muted">The page you're looking for doesn't exist or may have moved.</p>
+  <a
+    href="{{ '/' | relative_url }}"
+    class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 py-3 font-sans text-base font-medium text-accent-ink no-underline transition-colors hover:bg-accent-hover"
+  >
+    <span>Head home</span>
+  </a>
+</div>

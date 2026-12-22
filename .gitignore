@@ -7,3 +7,4 @@ _site/
 .bundle/
 jekyll.log
 Gemfile.lock
+node_modules/

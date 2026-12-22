@@ -1,75 +1,191 @@
-<header><p class="mt-5 mb-4"><a href="/" class="sitetitle text-body-emphasis text-decoration-none name_lead">{{ site.title }}</a></p></header>
-
-<p>Welcome to my corner of the internet.</p>
-  <ul>
-    <li><a href="/people_management">Tips I've collected on being a people manager</a></li>
-    <li><a href="/colophon">Learn more about how I built this site</a></li>
+<div class="space-y-4 font-serif text-[1.09375rem] leading-[1.7] text-ink [text-wrap:pretty]">
+  <p>Welcome to my corner of the internet.</p>
+  <ul class="list-disc space-y-2 pl-5 leading-[1.65] marker:text-ink-muted">
+    <li><a href="{{ '/people_management/' | relative_url }}">Tips I've collected on being a people manager</a></li>
+    <li><a href="{{ '/colophon/' | relative_url }}">Learn more about how I built this site</a></li>
   </ul>
-<p>Contact me at the links below, or reach out to [anything] @keivanz.com.</p>
-
-<h6 class="text-body-secondary mt-5 font_sans_serif">Connect with me online</h6>
-<div class="social_links list-group ps-0">
-  <a class="list-group-item list-group-item-action" href="https://www.threads.net/@keivanz" target="_blank">
-    <i class="fa-brands fa-threads pe-2"></i>Threads
-  </a>
-  <a class="list-group-item list-group-item-action" href="https://x.com/keivanz" target="_blank">
-    <i class="fa-brands fa-x-twitter pe-2"></i>X (formerly Twitter)
-  </a>
-  <a class="list-group-item list-group-item-action" href="https://www.instagram.com/keivanz/" target="_blank">
-    <i class="fa-brands fa-instagram pe-2"></i>Instagram
-  </a>
-  <a class="list-group-item list-group-item-action" href="https://github.com/keivanz" target="_blank">
-    <i class="fa-brands fa-github pe-2"></i>Github
-  </a>
-  <a class="list-group-item list-group-item-action" href="https://www.linkedin.com/in/keivanz/" target="_blank">
-    <i class="fa-brands fa-linkedin pe-2"></i>LinkedIn
-  </a>
+  <p>Contact me at the links below, or reach out to [anything] @keivanz.com.</p>
 </div>
 
-<div id="quote-container">
-  <div class="container px-0">
-    <div class="row row-cols-2">
-      <div class="col"> 
-        <h6 id="quote-title" class="text-body-secondary mt-5 font_sans_serif" style="display: none;">Random Quote</h2>
-      </div>
-      <div class="col align-self-end">
-        <button type="button" aria-label="new quote" id="quote-button" style="display: none;" class="btn float-end p-0" onclick="displayRandomQuote()"><i class="fa-solid text-body-secondary fa-rotate"></i></button>
-      </div>
-    </div>
+<section class="mt-12">
+  <h2 class="mb-3 font-sans text-sm font-medium tracking-[-0.01em] text-ink-muted">Connect with me online</h2>
+  <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-canvas font-sans">
+    <li>
+      <a class="group flex min-h-12 items-center justify-between px-4 py-3 text-[0.96875rem] leading-snug text-ink no-underline transition-colors hover:bg-surface" href="https://www.threads.net/@keivanz" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-3">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" viewBox="0 0 192 192" fill="currentColor">
+            <path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.35-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.195 47.292 9.643 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.19 18.963-18.945 18.392-42.691 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.552Zm-43.096 40.519c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z" />
+          </svg>
+          <span>Threads</span>
+        </span>
+        <span class="sr-only"> (opens in a new tab)</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a class="group flex min-h-12 items-center justify-between px-4 py-3 text-[0.96875rem] leading-snug text-ink no-underline transition-colors hover:bg-surface" href="https://x.com/keivanz" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-3">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span>X (formerly Twitter)</span>
+        </span>
+        <span class="sr-only"> (opens in a new tab)</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a class="group flex min-h-12 items-center justify-between px-4 py-3 text-[0.96875rem] leading-snug text-ink no-underline transition-colors hover:bg-surface" href="https://www.instagram.com/keivanz/" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-3">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </span>
+        <span class="sr-only"> (opens in a new tab)</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a class="group flex min-h-12 items-center justify-between px-4 py-3 text-[0.96875rem] leading-snug text-ink no-underline transition-colors hover:bg-surface" href="https://github.com/keivanz" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-3">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </span>
+        <span class="sr-only"> (opens in a new tab)</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a class="group flex min-h-12 items-center justify-between px-4 py-3 text-[0.96875rem] leading-snug text-ink no-underline transition-colors hover:bg-surface" href="https://www.linkedin.com/in/keivanz/" target="_blank" rel="noopener noreferrer">
+        <span class="inline-flex items-center gap-3">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </span>
+        <span class="sr-only"> (opens in a new tab)</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section id="quote-container" class="mt-12">
+  <div class="flex items-center justify-between gap-2">
+    <h2 id="quote-title" class="font-sans text-sm font-medium tracking-[-0.01em] text-ink-muted">Random Quote</h2>
+    <button
+      type="button"
+      id="quote-button"
+      aria-label="Show another quote"
+      class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface hover:text-ink"
+    >
+      <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <path d="M21 3v6h-6" />
+      </svg>
+    </button>
   </div>
 
-  <p id="quote" class="mb-0"></p>
-  <p id="author"></p>
-  
-</div>
+  <figure class="mt-3" aria-live="polite" aria-atomic="true">
+    <blockquote id="quote" class="font-serif text-[1.25rem] leading-[1.52] tracking-[-0.01em] text-ink [text-wrap:pretty] sm:text-[1.375rem]">{{ site.data.quotes[0].quote }}</blockquote>
+    <figcaption id="author" class="mt-2.5 font-sans text-sm leading-normal text-ink-muted">{% if site.data.quotes[0].author %}&mdash; {{ site.data.quotes[0].author }}{% endif %}</figcaption>
+  </figure>
+</section>
 
 <script>
-  const quotes = [
-  {% for quote in site.data.quotes %}
-    {
-      quote: "{{ quote.quote }}", 
-      author: "{% if quote.author %}{{ quote.author }}{% endif %}" 
-    },
-  {% endfor %}
-];
+  (function () {
+    const quotes = {{ site.data.quotes | jsonify }};
+    const quoteEl = document.getElementById('quote');
+    const authorEl = document.getElementById('author');
+    const buttonEl = document.getElementById('quote-button');
+    const QUEUE_KEY = 'kz-quote-queue';
+    const LAST_KEY = 'kz-quote-last';
 
-function displayRandomQuote() {
-  const randomIndex = Math.floor(Math.random() * quotes.length);
-  const randomQuote = quotes[randomIndex];
+    let memQueue = [];
+    let memLast = -1;
 
-  document.getElementById("quote").textContent = randomQuote.quote;
-  if (randomQuote.author) {
-    document.getElementById("author").textContent = " - " + randomQuote.author;
-  } else {
-    document.getElementById("author").textContent = "";
-  }
+    function readState() {
+      try {
+        const rawQueue = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+        const validQueue = Array.isArray(rawQueue)
+          ? rawQueue.filter((i) => Number.isInteger(i) && i >= 0 && i < quotes.length)
+          : [];
+        const rawLast = parseInt(localStorage.getItem(LAST_KEY), 10);
+        const validLast = Number.isInteger(rawLast) && rawLast >= 0 && rawLast < quotes.length ? rawLast : -1;
+        return { queue: validQueue, last: validLast };
+      } catch (e) {
+        return { queue: memQueue.slice(), last: memLast };
+      }
+    }
 
-  // Show the title when JavaScript is enabled
-  document.getElementById("quote-title").style.display = "block";
-  document.getElementById("quote-button").style.display = "block";
-}
+    function writeState(queue, last) {
+      memQueue = queue.slice();
+      memLast = last;
+      try {
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+        localStorage.setItem(LAST_KEY, String(last));
+      } catch (e) {}
+    }
 
-document.addEventListener('DOMContentLoaded', (event) => {
-  displayRandomQuote();
-});
+    function buildShuffledQueue(excludeLast) {
+      const indices = quotes.map((_, idx) => idx);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = indices[i];
+        indices[i] = indices[j];
+        indices[j] = tmp;
+      }
+      // Next item is popped from the end; ensure it never matches the previous quote
+      if (indices.length > 1 && indices[indices.length - 1] === excludeLast) {
+        const swapIdx = Math.floor(Math.random() * (indices.length - 1));
+        const tmp = indices[indices.length - 1];
+        indices[indices.length - 1] = indices[swapIdx];
+        indices[swapIdx] = tmp;
+      }
+      return indices;
+    }
+
+    function displayRandomQuote() {
+      if (!quotes.length) return;
+      let { queue, last } = readState();
+      if (!queue.length) {
+        queue = buildShuffledQueue(last);
+      }
+      let nextIndex = queue.pop();
+      if (quotes.length > 1 && nextIndex === last) {
+        if (!queue.length) {
+          queue = buildShuffledQueue(last);
+        }
+        nextIndex = queue.pop();
+      }
+      writeState(queue, nextIndex);
+
+      const item = quotes[nextIndex];
+      quoteEl.textContent = item.quote;
+      authorEl.textContent = item.author ? '\u2014 ' + item.author : '';
+    }
+
+    if (buttonEl) {
+      buttonEl.classList.remove('hidden');
+      buttonEl.classList.add('inline-flex');
+      buttonEl.addEventListener('click', displayRandomQuote);
+    }
+
+    displayRandomQuote();
+  })();
 </script>

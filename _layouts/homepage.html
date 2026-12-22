@@ -2,15 +2,24 @@
 <html lang="en">
   {% include head.html %}
   <body>
-    
-    <div class="container mx-auto p-4 py-md-5">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-TQ62KBTM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
-      <main>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="mx-auto flex min-h-svh max-w-[42rem] flex-col px-5 py-10 sm:px-6 sm:py-16">
+      <header class="reveal-1 mb-8">
+        <h1 class="m-0">
+          <a href="{{ '/' | relative_url }}" aria-current="page" class="sitetitle inline-block w-fit py-0.5 font-sans text-[1.375rem] font-medium leading-[1.3] tracking-[-0.025em] text-ink no-underline transition-opacity hover:opacity-80">{{ site.title }}</a>
+        </h1>
+      </header>
+
+      <main id="main-content" class="reveal-2 flex-1">
         {% include homepage.html %}
       </main>
 
       {% include footer.html %}
-
     </div>
 
     {% include scripts.html %}
