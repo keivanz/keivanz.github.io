@@ -7,6 +7,28 @@
   <p>Contact me at the links below, or reach out to [anything] @keivanz.com.</p>
 </div>
 
+<section id="quote-container" class="mt-12">
+  <div class="flex items-center justify-between gap-2">
+    <h2 id="quote-title" class="font-sans text-sm font-medium tracking-[-0.01em] text-ink-muted">Favorite quotes</h2>
+    <button
+      type="button"
+      id="quote-button"
+      aria-label="Show another quote"
+      class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface hover:text-ink"
+    >
+      <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <path d="M21 3v6h-6" />
+      </svg>
+    </button>
+  </div>
+
+  <figure class="mt-3" aria-live="polite" aria-atomic="true">
+    <blockquote id="quote" class="font-serif text-[1.25rem] leading-[1.52] tracking-[-0.01em] text-ink [text-wrap:pretty] sm:text-[1.375rem]">{{ site.data.quotes[0].quote }}</blockquote>
+    <figcaption id="author" class="mt-2.5 font-sans text-sm leading-normal text-ink-muted">{% if site.data.quotes[0].author %}&mdash; {{ site.data.quotes[0].author }}{% endif %}</figcaption>
+  </figure>
+</section>
+
 <section class="mt-12">
   <h2 class="mb-3 font-sans text-sm font-medium tracking-[-0.01em] text-ink-muted">Connect with me online</h2>
   <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-canvas font-sans">
@@ -83,28 +105,6 @@
       </a>
     </li>
   </ul>
-</section>
-
-<section id="quote-container" class="mt-12">
-  <div class="flex items-center justify-between gap-2">
-    <h2 id="quote-title" class="font-sans text-sm font-medium tracking-[-0.01em] text-ink-muted">Random Quote</h2>
-    <button
-      type="button"
-      id="quote-button"
-      aria-label="Show another quote"
-      class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface hover:text-ink"
-    >
-      <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-        <path d="M21 3v6h-6" />
-      </svg>
-    </button>
-  </div>
-
-  <figure class="mt-3" aria-live="polite" aria-atomic="true">
-    <blockquote id="quote" class="font-serif text-[1.25rem] leading-[1.52] tracking-[-0.01em] text-ink [text-wrap:pretty] sm:text-[1.375rem]">{{ site.data.quotes[0].quote }}</blockquote>
-    <figcaption id="author" class="mt-2.5 font-sans text-sm leading-normal text-ink-muted">{% if site.data.quotes[0].author %}&mdash; {{ site.data.quotes[0].author }}{% endif %}</figcaption>
-  </figure>
 </section>
 
 <script>
